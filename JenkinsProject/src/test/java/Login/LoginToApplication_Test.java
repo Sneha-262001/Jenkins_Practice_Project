@@ -24,6 +24,10 @@ String	Browser=System.getProperty("browser");
 String Url=System.getProperty("url");
 String un=System.getProperty("un");
 String pwd=System.getProperty("pwd");
+System.out.println(Browser);
+System.out.println(Url);
+System.out.println(un);
+System.out.println(pwd);
 	WebDriver driver=null;
 	if(Browser.equalsIgnoreCase("chrome")) {
 		driver=new ChromeDriver();
