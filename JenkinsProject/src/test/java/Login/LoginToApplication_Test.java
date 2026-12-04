@@ -14,20 +14,22 @@ import Utility.FileUtility;
 public class LoginToApplication_Test {
 @Test
 public void login_test() throws IOException {
-	FileUtility fuil=new FileUtility();
-	String Browser = fuil.readDataFromPropertiesFile("browser");
-	String url=fuil.readDataFromPropertiesFile("url");
-	String un=fuil.readDataFromPropertiesFile("username");
-	String pwd=fuil.readDataFromPropertiesFile("password");
-	
-//String	Browser=System.getProperty("browser");
-	
+//	FileUtility fuil=new FileUtility();
+//	String Browser = fuil.readDataFromPropertiesFile("browser");
+//	String url=fuil.readDataFromPropertiesFile("url");
+//	String un=fuil.readDataFromPropertiesFile("username");
+//	String pwd=fuil.readDataFromPropertiesFile("password");
+//	
+String	Browser=System.getProperty("browser");
+String Url=System.getProperty("url");
+String un=System.getProperty("un");
+String pwd=System.getProperty("pwd");
 	WebDriver driver=null;
 	if(Browser.equalsIgnoreCase("chrome")) {
 		driver=new ChromeDriver();
 	}
 	System.out.println(Browser);
-	driver.get(url);
+	driver.get(Url);
 driver.findElement(By.name("user_name")).sendKeys(un);
 driver.findElement(By.name("user_password")).sendKeys(pwd);
 driver.findElement(By.id("submitButton")).click();
